@@ -1,0 +1,112 @@
+:root {
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+.userCard {
+  /* margin: 10px auto; */
+  border-radius: 8px;
+  padding-bottom: 10px;
+  width: 300px;
+  min-width: 280px;
+}
+
+.genderShadowPink {
+  box-shadow: #de4daa 0px 2px 8px 0px;
+}
+
+.genderShadowBlue {
+  box-shadow: #4d5dfb 0px 2px 8px 0px;
+}
+
+.userCardInfoWrapper {
+  position: relative;
+  border-radius: 8px 8px 0 0;
+  width: 300px;
+  min-width: 280px;
+  max-height: 400px;
+}
+
+.userCardImg {
+  border-radius: inherit;
+  width: inherit;
+  min-width: inherit;
+  max-height: inherit;
+  object-fit:cover;
+  filter: brightness(50%);
+}
+
+.userCardFullName, .userCardNickName, .incrFollowersBtn {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  color: white;
+}
+
+.userCardFullName {
+  bottom: 60px;
+  font-weight: bold;
+}
+
+.userCardNickName {
+  bottom: 40px;
+}
+
+.incrFollowersBtn {
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.genderPink {
+  background-color: #f6d327;
+  background-image: linear-gradient(315deg, #f6d327 0%, #de4daa 74%);
+
+}
+
+.genderBlue {
+  background-color: #4d5dfb;
+  background-image: linear-gradient(315deg, #4d5dfb 0%, #08c8f6 74%);
+}
+
+
+.socialMediaList {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 50px 0 15px 0;
+}
+
+.socialMediaItem {
+    text-align: center;
+    color: darkslategray;
+}
+
+.socialMediaItemName {
+    color: grey;
+    text-transform: capitalize;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.favBtn {
+    display: block;
+    margin-left: auto;
+    border: none;
+    background-color:transparent;
+    font-size: 16px;
+    padding-right: 25px;
+}
+
+.greyFavBtn {
+  color: grey;
+}
+
+.goldFavBtn {
+  color: gold;
+}

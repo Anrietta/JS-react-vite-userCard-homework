@@ -29,23 +29,27 @@ class UserCard extends Component {
 
         // перестворюю новий обєкт щоб передавати поточне значення followers після зміни стану
         // як пропс для перерендера компонента SocialMedia (інакше я весь час передаю незмінені дані 
-        // з вихідного обєкта юзера)
+        // з вихідного обєкта юзера і в мене відповідно нічого не змінюється в Followers при кліках на +)
         const updSocialMedia = {
             ...socialMedia,
             followers: followers
         }
 
+        const genderDependencyCardShadow = gender === 'male' ? styles.genderShadowBlue : styles.genderShadowPink;
+        const genderDependencyBtnColor = gender === 'male' ? styles.genderBlue : styles.genderPink;
+        const isFavBtnColorDependency = this.state.isFavourite ? styles.goldFavBtn : styles.greyFavBtn;
+
         return (
-            <article className={gender === 'male' ? 'genderShadowBlue' : 'genderShadowPink'}>
-                <div>
-                    <img src={avatarImg} alt={`${firstName} ${lastName}`} style={{width: '320px'}}/>
-                    <h2>{`${firstName} ${lastName}`}</h2>
-                    <p>{nickName}</p>
-                </div>
-                <button onClick={this.incrementFollowers} className={`rounded ${gender === 'male' ? 'genderBlue' : 'genderPink'}`}>+</button>
-                <SocialMedia socialMedia={updSocialMedia}/>
-                <button onClick={this.makeFavourite} className={this.state.isFavourite ? 'gold' : 'grey'}><FaHeart/></button>
-            </article>
+                <article className={`${styles.userCard} ${genderDependencyCardShadow}`}>
+                    <div className={styles.userCardInfoWrapper}>
+                        <img src={avatarImg} alt={`${firstName} ${lastName}`} className={styles.userCardImg}/>
+                        <h2 className={styles.userCardFullName}>{`${firstName} ${lastName}`}</h2>
+                        <p className={styles.userCardNickName}>{nickName}</p>
+                        <button onClick={this.incrementFollowers} className={`${styles.incrFollowersBtn} ${genderDependencyBtnColor}`}>+</button>
+                    </div>
+                    <SocialMedia socialMedia={updSocialMedia}/>
+                    <button onClick={this.makeFavourite} className={`${styles.favBtn} ${isFavBtnColorDependency}`}><FaHeart/></button>
+                </article>
         )
     }
 }
@@ -53,14 +57,14 @@ class UserCard extends Component {
 
 function SocialMedia({socialMedia}) {
     return (
-        <ul>
+        <ul className={styles.socialMediaList}>
             {Object.entries(socialMedia).map(([key, value]) => (
-                <li key={key}>
+                <li key={key} className={styles.socialMediaItem}>
                     {/*кожен child повинен мати унікалький key для оптимізації роботи з DOM. 
                     React порівнює елементи за їхніми ключами, щоб оновлювати тільки те, що 
                     дійсно змінилося, а не перемальовувати весь список заново.*/}
-                    <h3 style={{textTransform: 'capitalize'}}>{key}</h3>
-                    <span>{value}</span>
+                    <h3 className={styles.socialMediaItemName}>{key}</h3>
+                    <span>{value.toLocaleString('en-US')}</span>
                 </li>
             ))}
         </ul>

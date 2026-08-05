@@ -18,7 +18,7 @@ function App() {
   }
 
   return (
-    <UserCard userData = {userData}/>
+      <UserCard userData = {userData}/>
   )
 }
 
